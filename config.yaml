@@ -1,0 +1,40 @@
+# config.yaml — all the settings in one place (the project's "control panel").
+
+project_name: bellwether
+vertical: "Ten large US companies"
+
+# The companies we study. A small set so it runs fast; grow it for your real project.
+universe: [MSFT, AAPL, GOOG, NVDA, AMZN, META, JPM, LLY, V, AVGO]
+
+start_date: "2000-01-01"     # ~25 years of history
+horizon_days: 30             # predict 30 trading days ahead
+
+# Split the dates in time order (never shuffle).
+split:
+  train_prop: 0.70
+  val_prop: 0.15
+  test_prop: 0.15
+
+# The models and the one setting we tune (tree depth).
+model: random_forest         # "decision_tree" or "random_forest"
+depth_grid: [4, 7, 10]       # tree depths to try on the validation set
+rf_n_estimators: 100         # number of trees in the Random Forest
+
+# Buy only when the model is at least this confident.
+threshold: 0.55
+
+# The trading simulation knobs.
+simulation:
+  initial_capital: 10000
+  fees: 0.002                # 0.2% round trip (0.1% buy + 0.1% sell)
+  top_k: 5                   # buy at most this many stocks per day
+  stop_loss: 0.80            # sell if the price drops 20%
+  take_profit: 1.15          # sell if the price rises 15%
+  lower_entry: 0.99          # only buy if the next day's low reaches 99% of the close
+
+use_cache: true              # true = use saved data (fast); false = download fresh
+
+paths:
+  local_data: local_data
+  models: models
+  reports: reports

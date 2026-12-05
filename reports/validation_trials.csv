@@ -1,0 +1,7 @@
+model,depth,validation_precision,validation_buys
+decision_tree,4,0.6482,6628
+decision_tree,7,0.6673,6026
+decision_tree,10,0.6487,4739
+random_forest,4,0.6259,9119
+random_forest,7,0.6611,6114
+random_forest,10,0.6509,6096

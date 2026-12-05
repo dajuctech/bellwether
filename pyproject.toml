@@ -1,0 +1,33 @@
+# pyproject.toml — the project's identity and its library list (managed with uv).
+# Install everything with `uv sync`; run things with `uv run python main.py`.
+[project]
+name = "bellwether"
+version = "0.1.0"
+description = "Bellwether — ML trading signals and strategy backtesting for US equities."
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "yfinance>=0.2.66",
+    "pandas-datareader>=0.10",   # FRED economic data
+    "scikit-learn>=1.5",         # Decision Tree / Random Forest
+    "matplotlib>=3.8",
+    "plotly>=5.22",
+    "pyyaml>=6.0",               # reads config.yaml
+    "pyarrow>=16.0",             # read/write .parquet files
+]
+
+# Optional extras — install only if you attempt these. Keeps the core install easy.
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.36"]     # bonus: a web dashboard
+extra-models = ["xgboost>=2.0"]     # bonus: a stronger model
+# ta-lib is a C library and is fiddly to install — see step-by-step-process.md.
+
+[tool.uv]
+# Keep this project standalone (do not attach it to a parent uv workspace).
+package = false
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+]

@@ -1,0 +1,3 @@
+model,test_precision,buy_signals,always_buy_base_rate
+decision_tree,0.6465,9855,0.6467
+random_forest,0.6758,728,0.6467

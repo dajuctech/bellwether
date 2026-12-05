@@ -1,0 +1,15 @@
+# Optional bonus (serverless): run the pipeline on a schedule, no server needed.
+name: daily-run
+on:
+  schedule:
+    - cron: "0 22 * * 1-5"   # 22:00 UTC, Mon-Fri (after US close). Adjust as needed.
+  workflow_dispatch: {}       # also run it by hand from the Actions tab
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - run: uv run python main.py
+      # TODO: save predictions to a drive or database (NOT back into this repo).

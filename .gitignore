@@ -1,0 +1,12 @@
+# Never upload data, secrets, or the virtual environment to GitHub.
+.venv/
+__pycache__/
+*.pyc
+.env
+local_data/*
+!local_data/.gitkeep
+models/*
+!models/.gitkeep
+.ipynb_checkpoints/
+*.md
+!README.md
