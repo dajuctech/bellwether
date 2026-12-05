@@ -95,4 +95,4 @@ A Streamlit page for exploring the downloaded prices and macro series. Add `--se
 
 ## Background
 
-Bellwether is the capstone project for the DataTalks.Club Stock Markets Analytics Zoomcamp. For a guided, build-from-scratch walkthrough see [`step-by-step-process.md`](step-by-step-process.md); the full project plan and grading map is in [`../prd.md`](../prd.md).
+Bellwether is the capstone project for the DataTalks.Club Stock Markets Analytics Zoomcamp.
