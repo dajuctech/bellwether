@@ -10,4 +10,3 @@ models/*
 .ipynb_checkpoints/
 *.md
 !README.md
-!step-by-step-process.md
